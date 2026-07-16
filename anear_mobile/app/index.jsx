@@ -68,6 +68,11 @@ export default function Main() {
           <Text style={stylesForMain.primaryButtonText}>Map the House</Text>
         </TouchableOpacity>
 
+        {/* Manuel Sürüş Butonu */}
+        <TouchableOpacity style={stylesForMain.secondaryButton} activeOpacity={0.7} onPress={() => router.push("/ManualDrive")}>
+          <Text style={stylesForMain.secondaryButtonText}>Manual Drive (Camera View)</Text>
+        </TouchableOpacity>
+
         {/* İkincil Aksiyon Butonu */}
         <TouchableOpacity style={stylesForMain.secondaryButton} activeOpacity={0.7} onPress={() => router.push("/Activities")}>
           <Text style={stylesForMain.secondaryButtonText}>See Child Past Activities</Text>

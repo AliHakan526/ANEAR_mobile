@@ -23,9 +23,13 @@ export default function Setup() {
   const [robotId, setRobotId] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [errorMsg, setErrorMsg] = useState("");
+  const [loading, setLoading] = useState(false);
 
   // Register, pair, and store tokens
   const handleStart = async () => {
+    setErrorMsg("");
+    setLoading(true);
     // request push token
     let pushToken = "fake_toke_for_IOS_bypass";
     try {
@@ -61,6 +65,8 @@ export default function Setup() {
       const data = await resp.json();
       if (!resp.ok) {
         console.warn('Registration failed:', data);
+        setErrorMsg(data.error || 'Kayıt başarısız. Tekrar dene.');
+        setLoading(false);
         return;
       }
 
@@ -71,6 +77,9 @@ export default function Setup() {
       router.replace('/');
     } catch (err) {
       console.error('Registration error', err);
+      setErrorMsg('Sunucuya bağlanılamadı. Backend çalışıyor mu?');
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -129,14 +138,22 @@ export default function Setup() {
             </View>
           </View>
 
+          {/* HATA MESAJI */}
+          {errorMsg ? (
+            <View style={styles.errorBox}>
+              <Text style={styles.errorText}>⚠️ {errorMsg}</Text>
+            </View>
+          ) : null}
+
           {/* BUTON */}
           <TouchableOpacity 
-            style={styles.button} 
+            style={[styles.button, loading && { opacity: 0.6 }]} 
             activeOpacity={0.8}
             onPress={handleStart}
+            disabled={loading}
           >
-            <Text style={styles.buttonText}>LINK DEVICE</Text>
-            <Ionicons name="arrow-forward" size={20} color="#308eb3" />
+            <Text style={styles.buttonText}>{loading ? 'Kayıt yapılıyor...' : 'LINK DEVICE'}</Text>
+            {!loading && <Ionicons name="arrow-forward" size={20} color="#308eb3" />}
           </TouchableOpacity>
 
           <Text style={styles.footerNote}>
@@ -229,5 +246,17 @@ const styles = StyleSheet.create({
     fontSize: 12,
     marginTop: 25,
     opacity: 0.7,
+  },
+  errorBox: {
+    backgroundColor: 'rgba(255,50,50,0.85)',
+    borderRadius: 10,
+    padding: 12,
+    marginBottom: 15,
+  },
+  errorText: {
+    color: '#fff',
+    fontWeight: '600',
+    textAlign: 'center',
+    fontSize: 14,
   }
 });

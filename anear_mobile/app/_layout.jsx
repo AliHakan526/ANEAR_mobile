@@ -53,6 +53,7 @@ export default function RootLayout() {
         <Stack.Screen name="Drive" />
         <Stack.Screen name="Activities" />
         <Stack.Screen name="MapMarking" />
+        <Stack.Screen name="ManualDrive" />
       </Stack>
       <StatusBar style="light" />
     </AuthGate>
